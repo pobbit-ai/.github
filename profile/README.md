@@ -1,12 +1,16 @@
 # Pobbit
 
-**pobbit-ai — 모두의 AI 비서 Pobbit.** 부를 때는 “포빗아”.
-
-휴대폰·웹에서 카드 없이 무료로 쓰고(기간 제한 없음, 처음 30일은 넉넉하게, 그 뒤엔 짧은 대화로 하루 약 15~25번),
-더 쓰고 싶으면 구독(월 4,900원)합니다. **Mac 앱은 구독자 전용**입니다.
-메일 전송처럼 되돌릴 수 없는 일은 화면에서 원문을 확인하고 승인한 뒤에만 실행합니다.
+**pobbit-ai — 12지신 수호 인감과 함께하는, 내 곁에 사는 개인 AI 비서 Pobbit(포빗).** 부를 때는 “포빗아”.
 
 > 로컬 우선 · 승인 기반 · 모델은 교체 가능한 부품
+
+**현재 베타 준비 중입니다.** v1 핵심은 세 가지입니다.
+
+- **대화 + 장기 기억** — 내 말·취향·약속을 기억하고 자연스럽게 이어 말합니다.
+- **먼저 챙기기** — 아침 브리핑, 다가오는 일정·마감을 먼저 말 겁니다.
+- **12지신 수호 인감** — 내 띠를 닮은 수호 인감이 곁에 있습니다.
+
+메일 전송처럼 되돌릴 수 없는 일은 화면에서 원문을 확인하고 승인한 뒤에만 실행합니다.
 
 공개 랜딩 페이지: <https://pobbit-ai.github.io/>
 
@@ -23,46 +27,56 @@
 
 ## 저장소
 
-저장소 7개의 역할 (한 줄씩):
+저장소 9개의 역할과 현재 단계입니다.
+
+### 활성 — v1 집중
 
 | 저장소 | 역할 | 기술 | 공개 여부 |
 |---|---|---|---|
-| **pobbit-core** | 엔진 — 에이전트 런타임(위임·스트리밍), GUARDIAN 승인, 기억, 연동, 스케줄러, 로컬 음성 인식 | Python 3.12 · FastAPI · SQLite | 비공개 |
-| **pobbit-ui** | PC·모바일 공용 화면 코드 — 상태 스토어, API 클라이언트·타입, 페이지, 디자인 토큰, 캐릭터 **포빗** 에셋. `ui:sync`로 두 화면 저장소에 넣고 `ui:check`(해시)로 직접 수정을 막음 | Vue 3 · TypeScript | 비공개 |
-| **pobbit-web** | PC 화면 — 시작 화면 · 로그인 · 웹 OS(바탕화면·창·작업표시줄) | Vue 3 · Pinia · Vite · TypeScript | 비공개 |
-| **pobbit-mobile** | 휴대폰 화면 — 홈 화면 앱(PWA), `friday-core`가 `/m/`에서 서비스. 같은 화면을 Capacitor로 감싼 Android 앱 포함 | Vue 3 · Pinia · Vite | 비공개 |
-| **pobbit-mac** | Mac 메뉴 막대 앱(구독자 전용) — 로그인 시 자동 실행, 서버 관리, ⌥Space로 창 열기, macOS 알림 | Swift · AppKit | 비공개 |
-| **pobbit-browser** | 포빗 브라우저 — 비서에게 안전하게 맡기는 Chromium 제어(무포트 `--remote-debugging-pipe`, 심부름 모드, 민감 입력 차단·사람 넘기기) | Electron · Chromium · Python | 비공개 |
-| **pobbit-cloud** | 판매 사이트·계정·결제·베타 서버 — 가입·구독(Paddle · Google Play), Ed25519 라이선스, 서버 포빗(`/api/dori/*`), 친구 비서 암호화 우편함(`/friends/*`) | Python | 비공개 |
-| **pobbit-ai.github.io** | 공개 랜딩 페이지 — `friday-cloud`에서 자동 배포 | HTML | 공개 |
+| [**pobbit-core**](https://github.com/pobbit-ai/pobbit-core) | 엔진 — 에이전트 런타임(위임·스트리밍), GUARDIAN 승인, 기억, 연동, 스케줄러, 로컬 음성 인식 | Python 3.12 · FastAPI · SQLite | 비공개 |
+| [**pobbit-mobile**](https://github.com/pobbit-ai/pobbit-mobile) | 휴대폰 화면 — 홈 화면 앱(PWA), `friday-core`가 `/m/`에서 서비스. 같은 화면을 Capacitor로 감싼 Android 앱 포함 | Vue 3 · Pinia · Vite | 비공개 |
+| [**pobbit-ui**](https://github.com/pobbit-ai/pobbit-ui) | 공용 화면 코드 — 상태 스토어, API 클라이언트·타입, 페이지, 디자인 토큰, 캐릭터 **포빗** 에셋. `ui:sync`로 화면 저장소에 넣고 `ui:check`(해시)로 직접 수정을 막음 | Vue 3 · TypeScript | 비공개 |
 
-화면 저장소(`friday-web` · `friday-mobile`)는 `friday-core`의 `openapi.json` 계약 하나로 엔진과 연결됩니다.
-이 `.github` 저장소는 조직 페이지에 표시되는 이 프로필만 담은 공개 저장소입니다.
+### 운영 유지
+
+| 저장소 | 역할 | 기술 | 공개 여부 |
+|---|---|---|---|
+| [**pobbit-cloud**](https://github.com/pobbit-ai/pobbit-cloud) | 판매 사이트·계정·결제·베타 서버 — 가입·구독(Paddle · Google Play), Ed25519 라이선스, 서버 포빗(`/api/dori/*`), 친구 비서 암호화 우편함(`/friends/*`) | Python | 비공개 |
+| [**pobbit-ai.github.io**](https://github.com/pobbit-ai/pobbit-ai.github.io) | 공개 랜딩 페이지 — `friday-cloud`에서 자동 배포 | HTML | 공개 |
+| [**.github**](https://github.com/pobbit-ai/.github) | 조직 프로필 README와 공개 문서 | — | 공개 |
+
+### v2 보류 — 아카이브됨
+
+| 저장소 | 역할 | 기술 | 공개 여부 |
+|---|---|---|---|
+| [**pobbit-web**](https://github.com/pobbit-ai/pobbit-web) | PC 화면 — 시작 화면 · 로그인 · 웹 OS(바탕화면·창·작업표시줄) | Vue 3 · Pinia · Vite · TypeScript | 비공개 · 아카이브 |
+| [**pobbit-mac**](https://github.com/pobbit-ai/pobbit-mac) | Mac 메뉴 막대 앱 — 로그인 시 자동 실행, 서버 관리, ⌥Space로 창 열기, macOS 알림 | Swift · AppKit | 비공개 · 아카이브 |
+| [**pobbit-browser**](https://github.com/pobbit-ai/pobbit-browser) | 포빗 브라우저 — 비서에게 안전하게 맡기는 Chromium 제어(무포트 `--remote-debugging-pipe`, 심부름 모드, 민감 입력 차단·사람 넘기기) | Electron · Chromium · Python | 비공개 · 아카이브 |
+
+화면 저장소(`pobbit-mobile` 등)는 `pobbit-core`의 `openapi.json` 계약 하나로 엔진과 연결됩니다.
+이 `.github` 저장소는 조직 프로필과 공개 문서를 담은 공개 저장소입니다.
 
 ## 구조
 
 ```
-friday-ui (공용 화면 코드 · 캐릭터 포빗) ── ui:sync ──▶ friday-web · friday-mobile
-
-friday-mac ─────┐  Mac 메뉴 막대 앱 · 로그인 시 자동 실행 · ⌥Space
-friday-web ─────┤  PC 웹 OS
-friday-mobile ──┤  휴대폰 홈 화면 앱 PWA · /m/ · Tailscale(사설)
-friday-browser ─┘  포빗 브라우저 · 유닉스 소켓 제어 · 심부름 · 사람 넘기기
+pobbit-ui (공용 화면 코드 · 12지신 수호 인감) ── ui:sync ──▶ pobbit-mobile
         │
         │  HTTP / SSE · openapi.json
         ▼
-  friday-core (Python 3.12 · FastAPI · SQLite)
+pobbit-core (Python 3.12 · FastAPI · SQLite)
         ├─ 에이전트 런타임: FRIDAY → OPS · CODE · RESEARCH · SHELL · SENSE · BROWSER
         ├─ GUARDIAN ── 모든 도구 호출의 승인 관문 (R0 ~ R3)
-        ├─ 기억 · 연동 · 스케줄러 · 로컬 음성 인식
+        ├─ 대화 · 기억 · 연동 · 스케줄러 · 로컬 음성 인식
         └─▶ 모델 (Claude · 로컬 Ollama)   연동 (Google · GitHub · 웹 · MCP)
 
-friday-cloud (판매·계정 서버)
-  ├─ 계정 · 구독 결제(Paddle · Google Play) · Ed25519 라이선스 ──▶ Mac 앱이 오프라인 확인
+pobbit-cloud (판매·계정 서버)
+  ├─ 계정 · 구독 결제(Paddle · Google Play) · Ed25519 라이선스
   ├─ /api/dori/*  서버 포빗 (휴대폰 중심)
   ├─ /friends/*   친구 비서 암호화 우편함
   └─ 랜딩 정적 빌드 ──▶ pobbit-ai.github.io
 ```
+
+`pobbit-web` · `pobbit-mac` · `pobbit-browser`는 v2 보류로 아카이브되어 있습니다.
 
 ## 비서
 
@@ -86,12 +100,6 @@ GUARDIAN은 비서가 아니라 모든 비서의 도구 호출이 지나는 정�
 - **사람이 확인한 기억만** — 비서는 기억 후보만 올리고, 사용자가 확인해야 저장됩니다. 비서 프로필 화면에서 보고 고치고 지웁니다.
 - **내 기기끼리만 (Tailscale)** — 원격 접속은 Tailscale 사설 네트워크로만 합니다. 인터넷 전체에 공개하지 않으며, 원격 세션은 짧게 만료되고 원격 승인은 비밀번호를 다시 확인합니다.
 - **브라우저 안전 제어** — 포빗 브라우저는 디버깅 포트 없이 `--remote-debugging-pipe`로만 제어합니다. 비서는 열기 · 스냅샷 · 읽기 · 클릭 · 입력 · 키 · 스크롤 · 뒤로만 할 수 있고, 비밀번호·카드번호·인증번호 칸에는 입력하지 않으며, 로그인·보안문자·인증번호 화면은 사람에게 넘깁니다. 전용 프로필을 쓰고 http·https만 엽니다.
-
-## 포빗 브라우저
-
-비서가 조작하는 Chromium 제어 서비스(`friday-browser`)와, Electron으로 만든 **포빗 브라우저** 앱이 있습니다.
-사이드바의 **심부름** 모드에 “다음 주 금요일 서울→부산 KTX 오후 표 찾아줘”처럼 적으면 계획 카드를 보여 주고, 비서가 사이트를 찾고 입력합니다.
-결제 · 예매 확정 · 신청 제출 앞에서는 금액을 보여 주고 승인을 받고, 로그인 · 보안문자 · 카드 입력은 늘 사람에게 넘깁니다.
 
 ## 휴대폰
 
